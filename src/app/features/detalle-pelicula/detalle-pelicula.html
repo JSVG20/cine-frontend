@@ -1,0 +1,100 @@
+<a class="volver" routerLink="/cartelera">← Volver a la cartelera</a>
+
+@if (cargando()) {
+  <div class="cargando" aria-busy="true">
+    <div class="esq esq-poster"></div>
+    <div class="esq-texto">
+      <div class="esq esq-linea grande"></div>
+      <div class="esq esq-linea"></div>
+      <div class="esq esq-linea"></div>
+      <div class="esq esq-linea corta"></div>
+    </div>
+  </div>
+} @else if (error()) {
+  <div class="mensaje" role="alert">
+    <p>{{ error() }}</p>
+    <a class="boton" routerLink="/cartelera">Ir a la cartelera</a>
+  </div>
+} @else if (pelicula(); as p) {
+  <article class="detalle">
+    <div class="columna-poster">
+      <app-poster [titulo]="p.titulo" [colorA]="p.colorA" [colorB]="p.colorB" [url]="p.posterUrl" />
+    </div>
+
+    <div class="info">
+      <h1>{{ p.titulo }}</h1>
+
+      <div class="etiquetas">
+        <span class="etiqueta clasif">{{ p.clasificacion }}</span>
+        <span class="etiqueta">{{ p.duracionMin }} min</span>
+        @for (g of p.generos; track g) {
+          <span class="etiqueta">{{ g }}</span>
+        }
+      </div>
+
+      <p class="sinopsis">{{ p.sinopsis }}</p>
+
+      <dl class="ficha">
+        <dt>Director</dt>
+        <dd>{{ p.director }}</dd>
+        <dt>Reparto</dt>
+        <dd>{{ p.reparto.join(', ') }}</dd>
+        <dt>Estreno</dt>
+        <dd>{{ p.fechaEstreno | date: "d 'de' MMMM 'de' y" }}</dd>
+      </dl>
+    </div>
+  </article>
+
+  <section class="funciones">
+    <h2>Funciones</h2>
+
+    @if (p.estado === 'Proximamente') {
+      <div class="mensaje">
+        <p>Esta película se estrena el {{ p.fechaEstreno | date: "d 'de' MMMM" }}. Los horarios estarán disponibles pronto.</p>
+      </div>
+    } @else if (dias().length === 0) {
+      <div class="mensaje"><p>No quedan funciones programadas por ahora.</p></div>
+    } @else {
+      <div class="selector-fecha">
+        <label for="fecha">Fecha</label>
+        <select id="fecha" (change)="onCambiarDia($event)">
+          @for (d of dias(); track d) {
+            <option [value]="d" [selected]="diaActivo() === d">{{ etiquetaDia(d) }}</option>
+          }
+        </select>
+      </div>
+
+      @for (grupo of porSede(); track grupo.sede) {
+        <div class="sede">
+          <h3>{{ grupo.sede }}</h3>
+          <div class="horarios">
+            @for (f of grupo.funciones; track f.id) {
+              <button type="button" class="horario" [class.elegido]="funcionSel()?.id === f.id" [attr.aria-pressed]="funcionSel()?.id === f.id" (click)="elegirFuncion(f)">
+                <span class="hora">{{ hora(f) }}</span>
+                <span class="detalle-func">{{ f.formato }} · {{ f.idioma }}</span>
+              </button>
+            }
+          </div>
+        </div>
+      }
+
+      @if (funcionSel(); as f) {
+        <div class="resumen" role="status">
+          <div>
+            <strong>{{ p.titulo }}</strong><br />
+            {{ f.sede }} · {{ f.sala }} · {{ hora(f) }} · {{ f.formato }} · {{ f.idioma }}
+            <br /><span class="precio">{{ precio(f) }} por entrada</span>
+          </div>
+
+          @if (auth.logueado()) {
+            <button type="button" class="boton" disabled title="La selección de butacas estará disponible pronto">
+              Elegir butacas · próximamente
+            </button>
+          } @else {
+            <a class="boton" routerLink="/login">Inicia sesión para comprar</a>
+          }
+        </div>
+      }
+    }
+  </section>
+}

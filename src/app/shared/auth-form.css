@@ -1,0 +1,272 @@
+.login-container{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.login-form{
+    box-sizing: border-box;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 360px;
+}
+
+.login-form.wide{
+    max-width: 560px;
+}
+
+.login-form h1{
+    margin: 0 0 1.5rem;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.row{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1rem;
+}
+
+@media (max-width: 540px){
+    .login-form{ padding: 1.5rem; }
+    .row{ grid-template-columns: 1fr; }
+}
+
+.field{
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+}
+
+.field label,
+.field legend{
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    padding: 0;
+}
+
+.field small{
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
+.field input[type="password"],
+.field input[type="date"],
+.field select{
+    padding: 0.65rem 0.8rem;
+    border: 1px solid #d1d1d6;
+    border-radius: 8px;
+    font-size: 1rem;
+    min-width: 0;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.field input:focus,
+.field select:focus{
+    outline: none;
+    border-color: #4f46e5;
+}
+
+.field input.ng-touched.ng-invalid,
+.field select.ng-touched.ng-invalid{
+    border-color: #dc2626;
+}
+
+.password-wrap{
+    position: relative;
+    display: flex;
+}
+
+.password-wrap input{
+    padding-right: 4.5rem;
+}
+
+.toggle{
+    position: absolute;
+    right: 0.4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #4f46e5;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.3rem 0.5rem;
+}
+
+.chips{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.field .chip{
+    margin-bottom: 0;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid #d1d1d6;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+}
+
+.chip input{
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.field .chip.activo{
+    background: #4f46e5;
+    border-color: #4f46e5;
+    color: white;
+}
+
+.chip:has(input:focus-visible){
+    outline: 2px solid #4f46e5;
+    outline-offset: 2px;
+}
+
+.checkbox{
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    font-weight: 400 !important;
+    font-size: 0.85rem !important;
+    cursor: pointer;
+}
+
+.checkbox input{
+    margin-top: 0.15rem;
+}
+
+.error{
+    color: #dc2626;
+    font-size: 0.8rem;
+    margin-top: 0.3rem;
+}
+
+.server-error{
+    background: #fef2f2;
+    color: #b91c1c;
+    padding: 0.6rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+button[type="submit"]{
+    width: 100%;
+    padding: 0.75rem;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button[type="submit"]:disabled{
+    background: #a5a5b0;
+    cursor: not-allowed;
+}
+
+.switch-link{
+    text-align: center;
+    font-size: 0.85rem;
+    margin-top: 1.25rem;
+    color: #555;
+}
+
+.switch-link a{
+    color: #4f46e5;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@keyframes aparecer-tarjeta{
+    from{ opacity: 0; transform: translateY(24px) scale(0.97); }
+    to{ opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes aparecer-elemento{
+    from{ opacity: 0; transform: translateY(12px); }
+    to{ opacity: 1; transform: translateY(0); }
+}
+
+@keyframes aparecer-mensaje{
+    from{ opacity: 0; transform: translateY(-6px); }
+    to{ opacity: 1; transform: translateY(0); }
+}
+
+.login-form{
+    animation: aparecer-tarjeta 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Cada bloque del formulario entra un poquito despues del anterior */
+.login-form > *{
+    animation: aparecer-elemento 0.45s ease-out backwards;
+}
+.login-form > :nth-child(2){ animation-delay: 0.10s; }
+.login-form > :nth-child(3){ animation-delay: 0.15s; }
+.login-form > :nth-child(4){ animation-delay: 0.20s; }
+.login-form > :nth-child(5){ animation-delay: 0.25s; }
+.login-form > :nth-child(6){ animation-delay: 0.30s; }
+.login-form > :nth-child(7){ animation-delay: 0.35s; }
+.login-form > :nth-child(8){ animation-delay: 0.40s; }
+.login-form > :nth-child(9){ animation-delay: 0.45s; }
+.login-form > :nth-child(10){ animation-delay: 0.50s; }
+.login-form > :nth-child(n+11){ animation-delay: 0.55s; }
+
+.login-form > .server-error{
+    animation: aparecer-mensaje 0.25s ease-out backwards;
+}
+.error{
+    animation: aparecer-mensaje 0.2s ease-out backwards;
+}
+
+button[type="submit"],
+.chip{
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+button[type="submit"]:not(:disabled):hover{
+    transform: scale(1.03);
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+}
+
+button[type="submit"]:not(:disabled):active{
+    transform: scale(0.98);
+}
+
+.field .chip:hover{
+    transform: scale(1.05);
+}
+
+.toggle{
+    transition: opacity 0.15s ease;
+}
+
+.toggle:hover{
+    opacity: 0.75;
+}
+

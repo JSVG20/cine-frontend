@@ -1,0 +1,7 @@
+<div class="poster" [style.background]="'linear-gradient(160deg,' + colorA() + ',' + colorB() + ')'">
+  @if (url(); as src) {
+    <img [src]="src" [alt]="'Afiche de ' + titulo()" loading="lazy" />
+  } @else {
+    <span class="titulo">{{ titulo() }}</span>
+  }
+</div>

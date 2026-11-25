@@ -1,0 +1,39 @@
+<header class="navbar">
+  <a class="marca" routerLink="/cartelera" (click)="cerrarMenu()">
+    <span class="logo" aria-hidden="true">🎬</span>
+    <span>CINE</span>
+  </a>
+
+  <button
+    type="button"
+    class="hamburguesa"
+    [attr.aria-expanded]="menuAbierto()"
+    aria-controls="menu-principal"
+    aria-label="Abrir menú"
+    (click)="alternarMenu()"
+  >
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav id="menu-principal" class="menu" [class.abierto]="menuAbierto()">
+    <a routerLink="/cartelera" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: false }" (click)="cerrarMenu()">
+      Cartelera
+    </a>
+
+    <span class="separador"></span>
+
+    @if (auth.logueado()) {
+      <span class="usuario">
+        @if (auth.perfil(); as p) {
+          Hola, {{ p.nombre }}
+        } @else {
+          …
+        }
+      </span>
+      <button type="button" class="boton-borde" (click)="salir()">Cerrar sesión</button>
+    } @else {
+      <a routerLink="/login" (click)="cerrarMenu()">Ingresar</a>
+      <a routerLink="/register" class="boton-solido" (click)="cerrarMenu()">Crear cuenta</a>
+    }
+  </nav>
+</header>

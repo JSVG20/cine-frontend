@@ -1,0 +1,84 @@
+<section class="encabezado">
+  <h1>Cartelera</h1>
+  <p>Elige tu película y reserva tu función.</p>
+</section>
+
+<div class="tabs" role="tablist">
+  <button type="button" role="tab" [class.activa]="tab() === 'EnCartelera'" [attr.aria-selected]="tab() === 'EnCartelera'" (click)="tab.set('EnCartelera')">
+    En cartelera <span class="contador">{{ total().enCartelera }}</span>
+  </button>
+  <button type="button" role="tab" [class.activa]="tab() === 'Proximamente'" [attr.aria-selected]="tab() === 'Proximamente'" (click)="tab.set('Proximamente')">
+    Próximamente <span class="contador">{{ total().proximamente }}</span>
+  </button>
+</div>
+
+<div class="filtros">
+  <input
+    type="search"
+    class="buscador"
+    placeholder="Buscar película…"
+    aria-label="Buscar película"
+    [value]="busqueda()"
+    (input)="onBuscar($event)"
+  />
+
+  <div class="generos" role="group" aria-label="Filtrar por género">
+    @for (g of generos; track g) {
+      <button type="button" class="genero" [class.activo]="generoSel() === g" [attr.aria-pressed]="generoSel() === g" (click)="elegirGenero(g)">
+        {{ g }}
+      </button>
+    }
+  </div>
+</div>
+
+@if (cargando()) {
+  <div class="grilla" aria-busy="true" aria-label="Cargando cartelera">
+    @for (e of esqueletos; track $index) {
+      <div class="esqueleto">
+        <div class="esq-poster"></div>
+        <div class="esq-linea"></div>
+        <div class="esq-linea corta"></div>
+      </div>
+    }
+  </div>
+} @else if (error()) {
+  <div class="mensaje error-caja" role="alert">
+    <p>{{ error() }}</p>
+    <button type="button" class="boton" (click)="cargar()">Reintentar</button>
+  </div>
+} @else if (filtradas().length === 0) {
+  <div class="mensaje">
+    <p>
+      @if (hayFiltros()) {
+        No encontramos películas con esos filtros.
+      } @else {
+        Por ahora no hay películas en esta sección.
+      }
+    </p>
+    @if (hayFiltros()) {
+      <button type="button" class="boton" (click)="limpiarFiltros()">Quitar filtros</button>
+    }
+  </div>
+} @else {
+  <div class="grilla">
+    @for (p of filtradas(); track p.id) {
+      <a class="tarjeta" [routerLink]="['/cartelera', p.id]" [style.--i]="$index">
+        <div class="portada">
+          <app-poster [titulo]="p.titulo" [colorA]="p.colorA" [colorB]="p.colorB" [url]="p.posterUrl" />
+          <span class="insignia clasif">{{ p.clasificacion }}</span>
+          @if (p.paraTi) {
+            <span class="insignia para-ti">★ Para ti</span>
+          }
+        </div>
+        <h2>{{ p.titulo }}</h2>
+        <p class="meta">
+          @if (p.estado === 'Proximamente') {
+            Estreno: {{ p.fechaEstreno | date: 'd MMM' }}
+          } @else {
+            {{ p.duracionMin }} min · {{ p.generos.join(', ') }}
+          }
+        </p>
+      </a>
+    }
+  </div>
+}
