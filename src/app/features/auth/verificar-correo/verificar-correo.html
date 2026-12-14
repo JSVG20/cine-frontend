@@ -1,0 +1,55 @@
+<div class="login-container">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="login-form" novalidate>
+    <h1>Confirma tu correo</h1>
+
+    <p class="explicacion">
+      Enviamos un código de 6 dígitos a <strong>{{ email() }}</strong>. Escríbelo aquí para activar tu cuenta.
+      El código vence en 15 minutos.
+    </p>
+
+    <div class="field">
+      <label for="codigo">Código de confirmación</label>
+      <input
+        id="codigo"
+        type="text"
+        formControlName="codigo"
+        class="codigo"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        placeholder="000000"
+        (input)="soloDigitos($event)"
+      />
+      @if (form.controls.codigo.touched && form.controls.codigo.invalid) {
+        <span class="error">Escribe los 6 dígitos del código.</span>
+      }
+    </div>
+
+    @if (errorMessage()) {
+      <div class="server-error" role="alert">{{ errorMessage() }}</div>
+    }
+    @if (info()) {
+      <div class="info" role="status">{{ info() }}</div>
+    }
+
+    <button type="submit" [disabled]="loading()">
+      {{ loading() ? 'Confirmando...' : 'Confirmar correo' }}
+    </button>
+
+    <p class="switch-link">
+      ¿No te llegó?
+      <button type="button" class="enlace" [disabled]="segundos() > 0 || reenviando()" (click)="reenviar()">
+        @if (reenviando()) {
+          Enviando…
+        } @else if (segundos() > 0) {
+          Reenviar código en {{ segundos() }} s
+        } @else {
+          Reenviar código
+        }
+      </button>
+    </p>
+
+    <p class="switch-link">
+      ¿Te equivocaste de correo? <a routerLink="/register">Volver al registro</a>
+    </p>
+  </form>
+</div>

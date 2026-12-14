@@ -1,7 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
+import { vi } from 'vitest';
 
 import { Login } from './login';
 
@@ -44,5 +45,20 @@ describe('Login', () => {
 
     expect(component.loading()).toBe(false);
     expect(component.errorMessage()).toBe('Email o contraseña incorrectos.');
+  });
+
+  it('si el correo no esta confirmado lleva a la pantalla del codigo (403)', () => {
+    const navegar = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    component.form.setValue({ email: 'Ana@X.com', password: 'x' });
+    component.onSubmit();
+
+    http.expectOne((r) => r.url.endsWith('/auth/login')).flush(
+      { message: 'Debes confirmar tu correo antes de iniciar sesión.', code: 'EMAIL_NO_VERIFICADO', email: 'ana@x.com' },
+      { status: 403, statusText: 'Forbidden' },
+    );
+
+    expect(navegar).toHaveBeenCalledWith(['/verificar'], { queryParams: { email: 'ana@x.com' } });
+    expect(component.errorMessage()).toBe('');
+    expect(component.loading()).toBe(false);
   });
 });

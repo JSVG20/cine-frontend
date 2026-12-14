@@ -5,6 +5,7 @@ import { Shell } from './layout/shell/shell';
 import { Cartelera } from './features/cartelera/cartelera';
 import { PeliculaDetalle } from './features/detalle-pelicula/detalle-pelicula';
 import { adminGuard, guestGuard } from './core/auth/auth.guard';
+import { VerificarCorreo } from './features/auth/verificar-correo/verificar-correo';
 
 export const routes: Routes = [
   { path: 'login', component: Login, canActivate: [guestGuard] },
@@ -16,7 +17,7 @@ export const routes: Routes = [
     children: [
       { path: 'cartelera', component: Cartelera },
       { path: 'cartelera/:id', component: PeliculaDetalle },
-      // Panel de administracion: solo rol Admin (se carga bajo demanda, los demas usuarios no lo descargan).
+      { path: 'verificar', component: VerificarCorreo, canActivate: [guestGuard]},
       {
         path: 'admin',
         canActivate: [adminGuard],

@@ -5,15 +5,19 @@ export interface AuthResponse {
   role: string;
 }
 
+export interface RegisterResponse {
+  email: string;
+  requiereVerificacion: boolean;
+}
+
 export interface RegisterRequest {
   nombre: string;
   apellido: string;
   email: string;
   celular: string;
   cedula: string | null;
-  fechaNacimiento: string;
+  fechaNacimiento: string; 
   ciudad: string;
-  generosFavoritos: string[];
   password: string;
   confirmPassword: string;
   aceptaTerminos: boolean;

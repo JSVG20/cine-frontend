@@ -2,7 +2,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { API_URL } from '../config';
-import { AuthResponse, Profile, RegisterRequest } from '../models/auth.models';
+import { AuthResponse, Profile, RegisterRequest, RegisterResponse } from '../models/auth.models';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -19,10 +19,18 @@ export class AuthService {
     this.logueado.set(this.isAuthenticated());
   }
 
-  register(data: RegisterRequest): Observable<AuthResponse> {
+  register(data: RegisterRequest): Observable<RegisterResponse> {
+    return this.http.post<RegisterResponse>(`${this.apiUrl}/register`, data);
+  }
+
+  verificarEmail(email: string, codigo: string): Observable<AuthResponse> {
     return this.http
-      .post<AuthResponse>(`${this.apiUrl}/register`, data)
+      .post<AuthResponse>(`${this.apiUrl}/verify-email`, { email, codigo })
       .pipe(tap((res) => this.saveToken(res.token)));
+  }
+
+  reenviarCodigo(email: string): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(`${this.apiUrl}/resend-code`, { email });
   }
 
   login(data: { email: string; password: string }): Observable<AuthResponse> {
@@ -39,6 +47,7 @@ export class AuthService {
     try {
       localStorage.removeItem(this.tokenKey);
     } catch {
+      /* almacenamiento no disponible */
     }
     this.logueado.set(false);
     this.perfil.set(null);
@@ -82,6 +91,7 @@ export class AuthService {
     try {
       localStorage.setItem(this.tokenKey, token);
     } catch {
+      /* almacenamiento no disponible */
     }
     this.perfil.set(null);
     this.logueado.set(true);

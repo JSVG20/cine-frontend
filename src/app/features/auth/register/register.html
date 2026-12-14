@@ -52,18 +52,6 @@
       </div>
     </div>
 
-    <fieldset class="field generos">
-      <legend>Géneros favoritos <small>(opcional)</small></legend>
-      <div class="chips">
-        @for (g of generos; track g) {
-          <label class="chip" [class.activo]="generosElegidos().includes(g)">
-            <input type="checkbox" [checked]="generosElegidos().includes(g)" (change)="toggleGenero(g)" />
-            {{ g }}
-          </label>
-        }
-      </div>
-    </fieldset>
-
     <div class="field">
       <label for="password">Contraseña</label>
       <div class="password-wrap">
@@ -71,7 +59,7 @@
           id="password"
           [type]="verPassword() ? 'text' : 'password'"
           formControlName="password"
-          placeholder="Mínimo 8, con letras y números"
+          placeholder="Mínimo 12, con letras y números"
           autocomplete="new-password"
         />
         <button type="button" class="toggle" (click)="verPassword.set(!verPassword())">
