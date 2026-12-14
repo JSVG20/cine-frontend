@@ -20,6 +20,10 @@
       Cartelera
     </a>
 
+    @if (auth.esAdmin()) {
+      <a routerLink="/admin" routerLinkActive="activo" (click)="cerrarMenu()">Administración</a>
+    }
+
     <span class="separador"></span>
 
     @if (auth.logueado()) {

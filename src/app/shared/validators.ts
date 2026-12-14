@@ -2,7 +2,6 @@ import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 
 export const EDAD_MINIMA = 14;
 
-/** Cedula ecuatoriana (10 digitos, provincia 01-24 o 30, tercer digito < 6, verificador modulo 10). */
 export function cedulaEcuatorianaValida(cedula: string): boolean {
   if (!/^\d{10}$/.test(cedula)) return false;
   const provincia = Number(cedula.slice(0, 2));
@@ -18,20 +17,17 @@ export function cedulaEcuatorianaValida(cedula: string): boolean {
   return (10 - (suma % 10)) % 10 === Number(cedula[9]);
 }
 
-/** Campo opcional: vacio es valido; si tiene valor debe ser una cedula valida. */
 export const cedulaOpcional: ValidatorFn = (c: AbstractControl): ValidationErrors | null => {
   const v = String(c.value ?? '').trim();
   return v === '' || cedulaEcuatorianaValida(v) ? null : { cedula: true };
 };
 
-/** Al menos una letra y un numero. */
 export const letrasYNumeros: ValidatorFn = (c: AbstractControl): ValidationErrors | null => {
   const v = String(c.value ?? '');
   if (!v) return null;
   return /[A-Za-zÁÉÍÓÚáéíóúÑñ]/.test(v) && /\d/.test(v) ? null : { letrasYNumeros: true };
 };
 
-/** El valor del control debe ser igual al de otro control hermano (p. ej. confirmar contrasena). */
 export function igualA(otro: string): ValidatorFn {
   return (c: AbstractControl): ValidationErrors | null => {
     const ref = c.parent?.get(otro);
@@ -39,7 +35,6 @@ export function igualA(otro: string): ValidatorFn {
   };
 }
 
-/** Fecha yyyy-MM-dd valida, no futura, y con la edad minima. */
 export const fechaNacimiento: ValidatorFn = (c: AbstractControl): ValidationErrors | null => {
   const v = String(c.value ?? '');
   if (!v) return null;

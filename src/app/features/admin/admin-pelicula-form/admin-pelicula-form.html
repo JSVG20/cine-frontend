@@ -1,0 +1,105 @@
+<h2>{{ id() === null ? 'Nueva película' : 'Editar película' }}</h2>
+<p class="sub"><a routerLink="/admin/peliculas">← Volver a la lista</a></p>
+
+@if (cargando()) {
+  <p class="vacio">Cargando…</p>
+} @else {
+  @if (error()) {
+    <p class="mensaje error" role="alert">{{ error() }}</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="guardar()" novalidate class="formulario">
+    <div class="campos">
+      <div class="campo ancho" [class.invalido]="errorDe('titulo')">
+        <label for="titulo">Título</label>
+        <input id="titulo" type="text" formControlName="titulo" maxlength="200" />
+        @if (errorDe('titulo'); as e) { <span class="error-campo">{{ e }}</span> }
+      </div>
+
+      <div class="campo ancho" [class.invalido]="errorDe('sinopsis')">
+        <label for="sinopsis">Sinopsis</label>
+        <textarea id="sinopsis" formControlName="sinopsis" maxlength="2000"></textarea>
+        @if (errorDe('sinopsis'); as e) { <span class="error-campo">{{ e }}</span> }
+      </div>
+
+      <fieldset class="campo ancho" [class.invalido]="generosInvalidos()">
+        <legend>Géneros</legend>
+        <div class="chips">
+          @for (g of generosDisponibles; track g) {
+            <label class="chip" [class.activo]="generosElegidos().includes(g)">
+              <input type="checkbox" [checked]="generosElegidos().includes(g)" (change)="toggleGenero(g)" />
+              {{ g }}
+            </label>
+          }
+        </div>
+        @if (generosInvalidos()) { <span class="error-campo">Elige al menos un género.</span> }
+      </fieldset>
+
+      <div class="campo" [class.invalido]="errorDe('duracionMin')">
+        <label for="duracionMin">Duración (minutos)</label>
+        <input id="duracionMin" type="number" min="1" max="600" formControlName="duracionMin" />
+        @if (errorDe('duracionMin'); as e) { <span class="error-campo">{{ e }}</span> }
+      </div>
+
+      <div class="campo">
+        <label for="clasificacion">Clasificación</label>
+        <select id="clasificacion" formControlName="clasificacion">
+          @for (c of clasificaciones; track c) { <option [value]="c">{{ c }}</option> }
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="estado">Estado</label>
+        <select id="estado" formControlName="estado">
+          <option value="EnCartelera">En cartelera</option>
+          <option value="Proximamente">Próximamente</option>
+        </select>
+      </div>
+
+      <div class="campo" [class.invalido]="errorDe('fechaEstreno')">
+        <label for="fechaEstreno">Fecha de estreno</label>
+        <input id="fechaEstreno" type="date" formControlName="fechaEstreno" />
+        @if (errorDe('fechaEstreno'); as e) { <span class="error-campo">{{ e }}</span> }
+      </div>
+
+      <div class="campo ancho" [class.invalido]="errorDe('director')">
+        <label for="director">Director</label>
+        <input id="director" type="text" formControlName="director" maxlength="120" />
+        @if (errorDe('director'); as e) { <span class="error-campo">{{ e }}</span> }
+      </div>
+
+      <div class="campo ancho">
+        <label for="reparto">Reparto <small>(separado por comas)</small></label>
+        <input id="reparto" type="text" formControlName="reparto" placeholder="Nombre Apellido, Nombre Apellido" />
+      </div>
+
+      <div class="campo">
+        <label for="colorA">Color 1 del afiche</label>
+        <input id="colorA" type="color" formControlName="colorA" />
+      </div>
+
+      <div class="campo">
+        <label for="colorB">Color 2 del afiche</label>
+        <input id="colorB" type="color" formControlName="colorB" />
+      </div>
+
+      <div class="campo ancho" [class.invalido]="errorDe('posterUrl')">
+        <label for="posterUrl">URL de la imagen del afiche <small>(opcional)</small></label>
+        <input id="posterUrl" type="url" formControlName="posterUrl" placeholder="https://…" />
+        @if (errorDe('posterUrl'); as e) { <span class="error-campo">{{ e }}</span> }
+      </div>
+    </div>
+
+    <aside class="vista-previa" aria-label="Vista previa del afiche">
+      <p>Vista previa</p>
+      <app-poster [titulo]="previa().titulo" [colorA]="previa().colorA" [colorB]="previa().colorB" [url]="previa().url" />
+    </aside>
+
+    <div class="pie-form">
+      <button type="submit" class="btn btn-primario" [disabled]="guardando()">
+        {{ guardando() ? 'Guardando…' : id() === null ? 'Crear película' : 'Guardar cambios' }}
+      </button>
+      <a class="btn" routerLink="/admin/peliculas">Cancelar</a>
+    </div>
+  </form>
+}

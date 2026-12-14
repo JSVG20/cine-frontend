@@ -1,0 +1,71 @@
+<h2>Usuarios</h2>
+<p class="sub">Consulta las cuentas registradas y asigna roles. Un administrador puede gestionar la cartelera y los demás usuarios.</p>
+
+<form class="barra" (submit)="buscar($event)">
+  <input
+    class="buscador"
+    type="search"
+    placeholder="Buscar por nombre o email…"
+    aria-label="Buscar usuario"
+    [value]="busqueda()"
+    (input)="escribir($event)"
+  />
+  <button type="submit" class="btn">Buscar</button>
+</form>
+
+@if (error()) {
+  <p class="mensaje error" role="alert">{{ error() }}</p>
+}
+@if (aviso()) {
+  <p class="mensaje ok" role="status">{{ aviso() }}</p>
+}
+
+@if (cargando()) {
+  <p class="vacio">Cargando…</p>
+} @else if (usuarios().length === 0) {
+  <p class="vacio">No se encontraron usuarios.</p>
+} @else {
+  <div class="tabla-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>Ciudad</th>
+          <th>Registro</th>
+          <th>Rol</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (u of usuarios(); track u.id) {
+          <tr>
+            <td>
+              {{ u.nombre }} {{ u.apellido }}
+              @if (esYo(u)) { <span class="muted">(tú)</span> }
+            </td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.ciudad }}</td>
+            <td>{{ u.createdAt | date: 'd MMM y' }}</td>
+            <td>
+              <select
+                class="rol"
+                [attr.aria-label]="'Rol de ' + u.nombre"
+                [value]="u.role"
+                [disabled]="esYo(u) || guardandoId() !== null"
+                [title]="esYo(u) ? 'No puedes cambiar tu propio rol' : ''"
+                (change)="cambiarRol(u, $event)"
+              >
+                @for (r of roles; track r) {
+                  <option [value]="r" [selected]="r === u.role">{{ r }}</option>
+                }
+              </select>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="sub" style="margin-top: 0.75rem">
+    El cambio de rol se aplica en el servidor de inmediato. Al usuario afectado le llega al volver a cargar la página.
+  </p>
+}

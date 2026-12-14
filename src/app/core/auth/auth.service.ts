@@ -1,43 +1,8 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { API_URL } from '../config';
-
-export interface AuthResponse {
-  token: string;
-  nombre: string;
-  email: string;
-  role: string;
-}
-
-export interface RegisterRequest {
-  nombre: string;
-  apellido: string;
-  email: string;
-  celular: string;
-  cedula: string | null;
-  fechaNacimiento: string; // yyyy-MM-dd
-  ciudad: string;
-  generosFavoritos: string[];
-  password: string;
-  confirmPassword: string;
-  aceptaTerminos: boolean;
-  aceptaPromociones: boolean;
-}
-
-export interface Profile {
-  id: string;
-  nombre: string;
-  apellido: string;
-  email: string;
-  celular: string;
-  cedula: string | null;
-  fechaNacimiento: string;
-  ciudad: string;
-  generosFavoritos: string[];
-  aceptaPromociones: boolean;
-  role: string;
-}
+import { AuthResponse, Profile, RegisterRequest } from '../models/auth.models';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -46,9 +11,9 @@ export class AuthService {
   private tokenKey = 'auth_token';
   private cargandoPerfil = false;
 
-  /** Estado reactivo de la sesion (lo usa el menu para mostrar "Ingresar" o el nombre). */
   readonly logueado = signal(false);
   readonly perfil = signal<Profile | null>(null);
+  readonly esAdmin = computed(() => this.perfil()?.role === 'Admin');
 
   constructor() {
     this.logueado.set(this.isAuthenticated());
@@ -74,13 +39,11 @@ export class AuthService {
     try {
       localStorage.removeItem(this.tokenKey);
     } catch {
-      /* almacenamiento no disponible */
     }
     this.logueado.set(false);
     this.perfil.set(null);
   }
 
-  /** Carga el perfil del usuario (una sola vez por sesion). Si el token no sirve, el interceptor cierra la sesion. */
   cargarPerfil(): void {
     if (this.cargandoPerfil || this.perfil()) return;
     this.cargandoPerfil = true;
@@ -103,7 +66,6 @@ export class AuthService {
     }
   }
 
-  /** true solo si hay token con formato valido y que no ha expirado. Un token vencido se elimina. */
   isAuthenticated(): boolean {
     const token = this.getToken();
     if (!token) return false;
@@ -120,7 +82,6 @@ export class AuthService {
     try {
       localStorage.setItem(this.tokenKey, token);
     } catch {
-      /* almacenamiento no disponible */
     }
     this.perfil.set(null);
     this.logueado.set(true);

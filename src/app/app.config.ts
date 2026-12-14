@@ -7,7 +7,6 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { routes } from './app.routes';
 import { authInterceptor } from './core/auth/auth.interceptor';
 
-// Fechas en espanol (ej. "mié 25 nov")
 registerLocaleData(localeEs);
 
 export const appConfig: ApplicationConfig = {

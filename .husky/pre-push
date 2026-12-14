@@ -1,0 +1,2 @@
+npx ng build
+npx ng test --watch=false

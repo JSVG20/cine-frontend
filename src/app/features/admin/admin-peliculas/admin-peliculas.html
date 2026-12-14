@@ -1,0 +1,80 @@
+<h2>Películas</h2>
+<p class="sub">Crea, edita o elimina películas de la cartelera.</p>
+
+<div class="barra">
+  <input
+    class="buscador"
+    type="search"
+    placeholder="Buscar película…"
+    aria-label="Buscar película"
+    [value]="busqueda()"
+    (input)="buscar($event)"
+  />
+  <a class="btn btn-primario" routerLink="/admin/peliculas/nueva">+ Nueva película</a>
+</div>
+
+@if (error()) {
+  <p class="mensaje error" role="alert">
+    {{ error() }}
+    <button type="button" class="btn btn-chico" (click)="cargar()">Reintentar</button>
+  </p>
+}
+
+@if (cargando()) {
+  <p class="vacio">Cargando…</p>
+} @else if (visibles().length === 0) {
+  <p class="vacio">{{ busqueda() ? 'Ninguna película coincide con la búsqueda.' : 'Todavía no hay películas.' }}</p>
+} @else {
+  <div class="tabla-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Película</th>
+          <th>Estado</th>
+          <th>Estreno</th>
+          <th>Funciones próximas</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of visibles(); track p.id) {
+          <tr>
+            <td>
+              <span class="titulo-celda">
+                <span class="swatch" [style.background]="'linear-gradient(160deg,' + p.colorA + ',' + p.colorB + ')'"></span>
+                {{ p.titulo }}
+              </span>
+            </td>
+            <td>
+              <span class="badge" [class.cartelera]="p.estado === 'EnCartelera'" [class.proximamente]="p.estado === 'Proximamente'">
+                {{ p.estado === 'EnCartelera' ? 'En cartelera' : 'Próximamente' }}
+              </span>
+            </td>
+            <td>{{ p.fechaEstreno | date: 'd MMM y' }}</td>
+            <td>
+              @if (p.estado === 'EnCartelera' && p.funcionesProximas === 0) {
+                <span class="badge aviso">Sin funciones</span>
+              } @else {
+                {{ p.funcionesProximas }}
+              }
+            </td>
+            <td>
+              <div class="acciones">
+                <a class="btn btn-chico" [routerLink]="['/admin/peliculas', p.id]">Editar</a>
+                @if (confirmandoId() === p.id) {
+                  <button type="button" class="btn btn-chico btn-peligro confirmar" [disabled]="eliminandoId() !== null" (click)="eliminar(p)">
+                    {{ eliminandoId() === p.id ? 'Eliminando…' : '¿Seguro? Eliminar' }}
+                  </button>
+                  <button type="button" class="btn btn-chico" [disabled]="eliminandoId() !== null" (click)="cancelarEliminar()">Cancelar</button>
+                } @else {
+                  <button type="button" class="btn btn-chico btn-peligro" (click)="eliminar(p)">Eliminar</button>
+                }
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="sub" style="margin-top: 0.75rem">Al eliminar una película también se eliminan todas sus funciones.</p>
+}
