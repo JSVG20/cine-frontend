@@ -1,15 +1,15 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { AdminService } from '../../../core/admin/admin.service';
-import { CLASIFICACIONES, PeliculaGuardar } from '../../../core/models/admin.models';
-import { EstadoPelicula, GENEROS } from '../../../core/models/cartelera.models';
+import { PeliculaGuardar } from '../../../core/models/admin.models';
+import { EstadoPelicula } from '../../../core/models/cartelera.models';
 import { mensajeDeError } from '../../../core/http-error';
 import { Poster } from '../../../shared/poster/poster';
+import { CatalogosService } from '../../../core/catalogos/catalogos.service';
 
-/** La URL del afiche es opcional, pero si se escribe debe ser http(s). */
 function urlOpcional(control: AbstractControl): ValidationErrors | null {
   const valor = String(control.value ?? '').trim();
   if (!valor) return null;
@@ -33,10 +33,10 @@ export class AdminPeliculaForm {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
 
-  readonly generosDisponibles = GENEROS;
-  readonly clasificaciones = CLASIFICACIONES;
+  readonly catalogos = inject(CatalogosService)
+  readonly generosDisponibles = this.catalogos.generos;
+  readonly clasificaciones = this.catalogos.clasificaciones;
 
-  /** null = pelicula nueva; con valor = editando esa pelicula. */
   readonly id = signal<number | null>(null);
   readonly cargando = signal(false);
   readonly guardando = signal(false);
@@ -48,33 +48,41 @@ export class AdminPeliculaForm {
     titulo: ['', [Validators.required, Validators.maxLength(200)]],
     sinopsis: ['', [Validators.required, Validators.maxLength(2000)]],
     duracionMin: [100, [Validators.required, Validators.min(1), Validators.max(600)]],
-    clasificacion: ['Todo público', [Validators.required]],
+    clasificacion: ['', [Validators.required]],    
     estado: ['EnCartelera', [Validators.required]],
     fechaEstreno: ['', [Validators.required]],
     director: ['', [Validators.required, Validators.maxLength(120)]],
     reparto: [''],
-    colorA: ['#4f46e5'],
-    colorB: ['#9333ea'],
+    colorA: [''],
+    colorB: [''],
     posterUrl: ['', [urlOpcional, Validators.maxLength(500)]],
   });
 
   private valores = toSignal(this.form.valueChanges, { initialValue: this.form.getRawValue() });
 
-  /** Datos para la vista previa del afiche. */
   readonly previa = computed(() => {
     const v = this.valores();
     const url = (v.posterUrl ?? '').trim();
     return {
       titulo: (v.titulo ?? '').trim() || 'Título de la película',
-      colorA: v.colorA || '#4f46e5',
-      colorB: v.colorB || '#9333ea',
+      colorA: v.colorA || this.catalogos.colorPorDefectoA(),
+      colorB: v.colorB || this.catalogos.colorPorDefectoB(),
       url: /^https?:\/\//i.test(url) ? url : null,
     };
   });
 
   constructor() {
     const idParam = this.route.snapshot.paramMap.get('id');
-    if (idParam === null) return; // pelicula nueva
+        if (idParam === null) {
+          effect(() => {
+        if (!this.catalogos.listo()) return;
+        const f = this.form.controls;
+        if (!f.clasificacion.value) f.clasificacion.setValue(this.catalogos.clasificaciones()[0] ?? '');
+        if (!f.colorA.value) f.colorA.setValue(this.catalogos.colorPorDefectoA());
+        if (!f.colorB.value) f.colorB.setValue(this.catalogos.colorPorDefectoB());
+      });
+      return;
+    }
 
     const id = Number(idParam);
     if (!Number.isInteger(id) || id <= 0) {

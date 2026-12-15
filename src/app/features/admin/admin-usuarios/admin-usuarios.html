@@ -55,7 +55,7 @@
                 [title]="esYo(u) ? 'No puedes cambiar tu propio rol' : ''"
                 (change)="cambiarRol(u, $event)"
               >
-                @for (r of roles; track r) {
+                @for (r of roles(); track r) {
                   <option [value]="r" [selected]="r === u.role">{{ r }}</option>
                 }
               </select>

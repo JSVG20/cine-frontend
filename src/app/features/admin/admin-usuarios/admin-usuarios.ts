@@ -3,8 +3,9 @@ import { DatePipe } from '@angular/common';
 import { finalize } from 'rxjs';
 import { AdminService } from '../../../core/admin/admin.service';
 import { AuthService } from '../../../core/auth/auth.service';
-import { ROLES, UsuarioAdmin } from '../../../core/models/admin.models';
+import { UsuarioAdmin } from '../../../core/models/admin.models';
 import { mensajeDeError } from '../../../core/http-error';
+import { CatalogosService } from '../../../core/catalogos/catalogos.service';
 
 @Component({
   selector: 'app-admin-usuarios',
@@ -16,7 +17,7 @@ export class AdminUsuarios {
   private admin = inject(AdminService);
   private auth = inject(AuthService);
 
-  readonly roles = ROLES;
+  readonly roles = inject(CatalogosService).roles;
   readonly usuarios = signal<UsuarioAdmin[]>([]);
   readonly cargando = signal(true);
   readonly error = signal('');

@@ -3,8 +3,8 @@
     <h1>Confirma tu correo</h1>
 
     <p class="explicacion">
-      Enviamos un código de 6 dígitos a <strong>{{ email() }}</strong>. Escríbelo aquí para activar tu cuenta.
-      El código vence en 15 minutos.
+      Enviamos un código de {{ reglas()?.codigoDigitos }} dígitos a <strong>{{ email() }}</strong>. Escríbelo aquí para activar tu cuenta.
+      El código vence en {{ reglas()?.codigoMinutosVigencia }} minutos.
     </p>
 
     <div class="field">
@@ -16,7 +16,7 @@
         class="codigo"
         inputmode="numeric"
         autocomplete="one-time-code"
-        placeholder="000000"
+        placeholder="••••••"
         (input)="soloDigitos($event)"
       />
       @if (form.controls.codigo.touched && form.controls.codigo.invalid) {
@@ -25,8 +25,7 @@
     </div>
 
     @if (errorMessage()) {
-      <div class="server-error" role="alert">{{ errorMessage() }}</div>
-    }
+      <span class="error">Escribe los {{ reglas()?.codigoDigitos }} dígitos del código.</span>    }
     @if (info()) {
       <div class="info" role="status">{{ info() }}</div>
     }

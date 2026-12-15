@@ -39,7 +39,7 @@ describe('Navbar', () => {
     const auth = TestBed.inject(AuthService);
     const base = {
       id: 'u1', nombre: 'Ana', apellido: 'Paz', email: 'a@x.com', celular: '0911111111', cedula: null,
-      fechaNacimiento: '2000-01-01', ciudad: 'Quito', generosFavoritos: [], aceptaPromociones: false,
+      fechaNacimiento: '2000-01-01', ciudad: 'Quito', aceptaPromociones: false,
     };
 
     auth.perfil.set({ ...base, role: 'Cliente' });

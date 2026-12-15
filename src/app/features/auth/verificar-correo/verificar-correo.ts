@@ -1,12 +1,10 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, DestroyRef, effect, inject, signal } from '@angular/core';
+import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { AuthService } from '../../../core/auth/auth.service';
+import { CatalogosService } from '../../../core/catalogos/catalogos.service';
 import { mensajeDeError } from '../../../core/http-error';
-
-/** Segundos que hay que esperar entre un envio de codigo y el siguiente (igual que en la API). */
-const ESPERA_REENVIO = 60;
 
 @Component({
   selector: 'app-verificar-correo',
@@ -19,42 +17,59 @@ export class VerificarCorreo {
   private auth = inject(AuthService);
   private router = inject(Router);
   private destroyRef = inject(DestroyRef);
+  private catalogos = inject(CatalogosService);
+
+  readonly reglas = this.catalogos.reglas;
 
   readonly email = signal('');
   readonly loading = signal(false);
   readonly reenviando = signal(false);
   readonly errorMessage = signal('');
   readonly info = signal('');
-  /** Segundos que faltan para poder pedir otro codigo (0 = ya se puede). */
   readonly segundos = signal(0);
 
+  private largoDelCodigo = (c: AbstractControl): ValidationErrors | null => {
+    const n = this.reglas()?.codigoDigitos;
+    return n && String(c.value ?? '').length !== n ? { largo: true } : null;
+  };
+
   readonly form = this.fb.nonNullable.group({
-    codigo: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
+    codigo: ['', [Validators.required, Validators.pattern(/^\d+$/), this.largoDelCodigo]],
   });
 
   private temporizador: ReturnType<typeof setInterval> | null = null;
+  private pendienteArrancar = false;
 
   constructor() {
     const params = inject(ActivatedRoute).snapshot.queryParamMap;
     const email = (params.get('email') ?? '').trim().toLowerCase();
 
     if (!email) {
-      // Sin correo no hay nada que confirmar: se vuelve al registro.
       this.router.navigate(['/register']);
       return;
     }
 
     this.email.set(email);
-    // Si llega recien registrado, el codigo acaba de enviarse: hay que esperar para pedir otro.
-    if (params.get('nuevo')) this.iniciarCuentaRegresiva();
+    if (params.get('nuevo')) {
+      if (this.reglas()) {
+        this.iniciarCuentaRegresiva();
+      } else {
+        this.pendienteArrancar = true;
+        effect(() => {
+          if (this.pendienteArrancar && this.reglas()) {
+            this.pendienteArrancar = false;
+            this.iniciarCuentaRegresiva();
+          }
+        });
+      }
+    }
 
     this.destroyRef.onDestroy(() => this.detenerCuentaRegresiva());
   }
 
-  /** Deja solo digitos en el campo (por si pegan "123 456" o escriben letras). */
   soloDigitos(evento: Event): void {
     const input = evento.target as HTMLInputElement;
-    const limpio = input.value.replace(/\D/g, '').slice(0, 6);
+    const limpio = input.value.replace(/\D/g, '').slice(0, this.reglas()?.codigoDigitos ?? 10);
     if (limpio !== input.value) input.value = limpio;
     this.form.controls.codigo.setValue(limpio);
   }
@@ -64,7 +79,7 @@ export class VerificarCorreo {
       this.form.markAllAsTouched();
       return;
     }
-    if (this.loading()) return; // evita enviar dos veces con doble clic
+    if (this.loading()) return;
 
     this.loading.set(true);
     this.errorMessage.set('');
@@ -103,7 +118,8 @@ export class VerificarCorreo {
 
   private iniciarCuentaRegresiva(): void {
     this.detenerCuentaRegresiva();
-    this.segundos.set(ESPERA_REENVIO);
+    this.segundos.set(this.reglas()?.segundosEntreEnvios ?? 0);
+    if (this.segundos() === 0) return;
     this.temporizador = setInterval(() => {
       this.segundos.update((s) => Math.max(0, s - 1));
       if (this.segundos() === 0) this.detenerCuentaRegresiva();

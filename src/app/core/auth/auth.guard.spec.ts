@@ -8,7 +8,7 @@ import { adminGuard } from './auth.guard';
 
 const perfil = (role: string) => ({
   id: 'u1', nombre: 'Ana', apellido: 'Paz', email: 'ana@x.com', celular: '0911111111', cedula: null,
-  fechaNacimiento: '2000-01-01', ciudad: 'Quito', generosFavoritos: [], aceptaPromociones: false, role,
+  fechaNacimiento: '2000-01-01', ciudad: 'Quito', aceptaPromociones: false, role,
 });
 
 describe('adminGuard', () => {

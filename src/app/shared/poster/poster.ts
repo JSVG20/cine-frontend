@@ -8,7 +8,7 @@ import { Component, input } from '@angular/core';
 })
 export class Poster {
   readonly titulo = input.required<string>();
-  readonly colorA = input('#4f46e5');
-  readonly colorB = input('#9333ea');
+  readonly colorA = input.required<string>();
+  readonly colorB = input.required<string>();
   readonly url = input<string | null>(null);
 }

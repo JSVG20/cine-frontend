@@ -1,8 +1,6 @@
 import { EstadoPelicula } from './cartelera.models';
 
-export const CLASIFICACIONES = ['Todo público', '+12', '+15', '+18'] as const;
-export const ROLES = ['Cliente', 'Admin'] as const;
-export type Rol = (typeof ROLES)[number];
+export type Rol = string;
 
 export interface PeliculaAdmin {
   id: number;

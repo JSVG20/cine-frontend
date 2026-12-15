@@ -3,6 +3,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ActivatedRoute, Router, provideRouter } from '@angular/router';
 import { vi } from 'vitest';
+import { cargarCatalogosDePrueba } from '../../../core/catalogos/catalogos.testing';
 
 import { API_URL } from '../../../core/config';
 import { VerificarCorreo } from './verificar-correo';
@@ -20,6 +21,7 @@ function configurar(queryParams: Record<string, string>) {
   const router = TestBed.inject(Router);
   const navegar = vi.spyOn(router, 'navigate').mockResolvedValue(true);
   const http = TestBed.inject(HttpTestingController);
+  cargarCatalogosDePrueba(http);
   return { navegar, http };
 }
 

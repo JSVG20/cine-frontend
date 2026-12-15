@@ -8,6 +8,7 @@ import {
   cedulaOpcional, correoValido, fechaNacimiento, igualA, letrasYNumeros,
   EDAD_MINIMA, PASSWORD_MAXIMO, PASSWORD_MINIMO,
 } from '../../../shared/validators';
+import { CatalogosService } from '../../../core/catalogos/catalogos.service';
 
 @Component({
   selector: 'app-register',
@@ -20,7 +21,8 @@ export class Register {
   private authService = inject(AuthService);
   private router = inject(Router);
 
-  readonly ciudades = ['Guayaquil', 'Quito', 'Cuenca', 'Manta', 'Ambato', 'Machala', 'Loja', 'Portoviejo', 'Otra'];
+  readonly catalogos = inject(CatalogosService);
+  readonly ciudades = this.catalogos.ciudades;
   readonly edadMinima = EDAD_MINIMA;
   readonly passwordMinimo = PASSWORD_MINIMO;
   readonly hoy = new Date().toISOString().slice(0, 10);

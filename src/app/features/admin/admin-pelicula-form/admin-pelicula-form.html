@@ -25,7 +25,7 @@
       <fieldset class="campo ancho" [class.invalido]="generosInvalidos()">
         <legend>Géneros</legend>
         <div class="chips">
-          @for (g of generosDisponibles; track g) {
+          @for (g of generosDisponibles(); track g) {
             <label class="chip" [class.activo]="generosElegidos().includes(g)">
               <input type="checkbox" [checked]="generosElegidos().includes(g)" (change)="toggleGenero(g)" />
               {{ g }}
@@ -44,7 +44,7 @@
       <div class="campo">
         <label for="clasificacion">Clasificación</label>
         <select id="clasificacion" formControlName="clasificacion">
-          @for (c of clasificaciones; track c) { <option [value]="c">{{ c }}</option> }
+          @for (c of clasificaciones(); track c) { <option [value]="c">{{ c }}</option> }
         </select>
       </div>
 

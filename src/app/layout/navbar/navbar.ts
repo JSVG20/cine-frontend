@@ -1,6 +1,7 @@
 import { Component, effect, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
+import { MARCA } from '../../core/config';
 
 @Component({
   selector: 'app-navbar',
@@ -9,6 +10,8 @@ import { AuthService } from '../../core/auth/auth.service';
   styleUrl: './navbar.css',
 })
 export class Navbar {
+  readonly marca = MARCA;
+  
   readonly auth = inject(AuthService);
   private router = inject(Router);
 

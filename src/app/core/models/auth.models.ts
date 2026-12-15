@@ -8,6 +8,8 @@ export interface AuthResponse {
 export interface RegisterResponse {
   email: string;
   requiereVerificacion: boolean;
+  segundosParaReenviar: number;
+  minutosDeVigencia: number;
 }
 
 export interface RegisterRequest {
@@ -33,7 +35,6 @@ export interface Profile {
   cedula: string | null;
   fechaNacimiento: string;
   ciudad: string;
-  generosFavoritos: string[];
   aceptaPromociones: boolean;
   role: string;
 }

@@ -39,7 +39,7 @@
         <label for="ciudad">Ciudad</label>
         <select id="ciudad" formControlName="ciudad">
           <option value="" disabled>Selecciona…</option>
-          @for (c of ciudades; track c) {
+          @for (c of ciudades(); track c) {
             <option [value]="c">{{ c }}</option>
           }
         </select>

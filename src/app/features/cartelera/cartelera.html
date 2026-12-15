@@ -23,7 +23,7 @@
   />
 
   <div class="generos" role="group" aria-label="Filtrar por género">
-    @for (g of generos; track g) {
+    @for (g of generos(); track g) {
       <button type="button" class="genero" [class.activo]="generoSel() === g" [attr.aria-pressed]="generoSel() === g" (click)="elegirGenero(g)">
         {{ g }}
       </button>
@@ -66,9 +66,6 @@
         <div class="portada">
           <app-poster [titulo]="p.titulo" [colorA]="p.colorA" [colorB]="p.colorB" [url]="p.posterUrl" />
           <span class="insignia clasif">{{ p.clasificacion }}</span>
-          @if (p.paraTi) {
-            <span class="insignia para-ti">★ Para ti</span>
-          }
         </div>
         <h2>{{ p.titulo }}</h2>
         <p class="meta">

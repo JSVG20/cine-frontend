@@ -7,6 +7,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { API_URL } from '../../../core/config';
 import { AuthService } from '../../../core/auth/auth.service';
 import { AdminUsuarios } from './admin-usuarios';
+import { cargarCatalogosDePrueba } from '../../../core/catalogos/catalogos.testing';
 
 registerLocaleData(localeEs);
 
@@ -32,9 +33,10 @@ describe('AdminUsuarios', () => {
       providers: [provideHttpClient(), provideHttpClientTesting(), { provide: LOCALE_ID, useValue: 'es' }],
     });
     http = TestBed.inject(HttpTestingController);
+    cargarCatalogosDePrueba(http);
     TestBed.inject(AuthService).perfil.set({
       id: 'a1', nombre: 'Ana', apellido: 'Prueba', email: 'ana@x.com', celular: '0911111111', cedula: null,
-      fechaNacimiento: '2000-01-01', ciudad: 'Quito', generosFavoritos: [], aceptaPromociones: false, role: 'Admin',
+      fechaNacimiento: '2000-01-01', ciudad: 'Quito', aceptaPromociones: false, role: 'Admin',
     });
   });
 
