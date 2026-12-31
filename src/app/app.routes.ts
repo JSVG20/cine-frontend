@@ -19,8 +19,8 @@ export const routes: Routes = [
     children: [
       { path: 'cartelera', component: Cartelera },
       { path: 'funcion/:id/asientos', component: SeleccionAsientos, canActivate: [authGuard] },
-      //{ path: 'funcion/:id/pago', component: Pago, canActivate: [authGuard] },
-      //{ path: 'mis-entradas', component: MisEntradas, canActivate: [authGuard] },
+      { path: 'funcion/:id/pago', component: Pago, canActivate: [authGuard] },
+      { path: 'mis-entradas', component: MisEntradas, canActivate: [authGuard] },
       { path: 'cartelera/:id', component: PeliculaDetalle },
       { path: 'verificar', component: VerificarCorreo, canActivate
 : [guestGuard]},      {
