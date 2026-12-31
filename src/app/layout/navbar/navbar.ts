@@ -18,7 +18,6 @@ export class Navbar {
   readonly menuAbierto = signal(false);
 
   constructor() {
-    // Cuando hay sesion y aun no tenemos el perfil, lo pedimos para mostrar el nombre.
     effect(() => {
       if (this.auth.logueado() && !this.auth.perfil()) this.auth.cargarPerfil();
     });

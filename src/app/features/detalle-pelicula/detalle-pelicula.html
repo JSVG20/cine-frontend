@@ -87,9 +87,7 @@
           </div>
 
           @if (auth.logueado()) {
-            <button type="button" class="boton" disabled title="La selección de butacas estará disponible pronto">
-              Elegir butacas · próximamente
-            </button>
+            <a class = "boton" [routerLink]="['/funcion', f.id, 'asientos']">Elegir Butacas</a>
           } @else {
             <a class="boton" routerLink="/login">Inicia sesión para comprar</a>
           }

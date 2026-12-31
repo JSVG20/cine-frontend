@@ -1,0 +1,212 @@
+@keyframes entrar{
+    from{ opacity: 0; transform: translateY(14px); }
+    to{ opacity: 1; transform: translateY(0); }
+}
+
+.volver{
+    display: inline-block;
+    margin-bottom: 1.25rem;
+    color: #4f46e5;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.15s ease;
+}
+
+.volver:hover{ transform: translateX(-3px); }
+
+.cabecera{ animation: entrar 0.4s ease-out backwards; }
+.cabecera h1{ margin: 0 0 0.3rem; font-size: 1.7rem; line-height: 1.15; }
+.cabecera p{ margin: 0 0 1.5rem; opacity: 0.8; text-transform: capitalize; }
+
+.pantalla{
+    max-width: 640px;
+    margin: 0 auto 1.5rem;
+    padding: 0.4rem 0;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.4em;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background: linear-gradient(to bottom, color-mix(in srgb, #4f46e5 45%, transparent), transparent);
+    border-top: 3px solid #4f46e5;
+}
+
+.mapa-scroll{
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.mapa{
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    width: max-content;
+    margin: 0 auto;
+}
+
+.fila{
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.letra{
+    width: 1.4rem;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    opacity: 0.6;
+}
+
+.asiento{
+    width: 2.1rem;
+    height: 2.1rem;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, CanvasText 30%, transparent);
+    border-radius: 8px 8px 4px 4px;
+    background: transparent;
+    color: inherit;
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.asiento:not(:disabled):hover{
+    transform: scale(1.12);
+    border-color: #4f46e5;
+}
+
+.asiento.elegido{
+    background: #4f46e5;
+    border-color: #4f46e5;
+    color: #fff;
+}
+
+.asiento.ocupado{
+    background: color-mix(in srgb, CanvasText 18%, transparent);
+    border-color: transparent;
+    color: transparent;
+    cursor: not-allowed;
+}
+
+.asiento:disabled:not(.ocupado){ cursor: wait; }
+
+.leyenda{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin: 1.25rem 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+}
+
+.leyenda li{ display: flex; align-items: center; gap: 0.4rem; }
+
+.muestra{
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 5px 5px 3px 3px;
+    border: 1px solid color-mix(in srgb, CanvasText 30%, transparent);
+}
+
+.muestra.elegido{ background: #4f46e5; border-color: #4f46e5; }
+.muestra.ocupado{ background: color-mix(in srgb, CanvasText 18%, transparent); border-color: transparent; }
+
+.mensaje-error,
+.mensaje-aviso{
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    font-weight: 600;
+    animation: entrar 0.25s ease-out;
+}
+
+.mensaje-error{
+    background: color-mix(in srgb, #dc2626 14%, transparent);
+    border: 1px solid color-mix(in srgb, #dc2626 45%, transparent);
+}
+
+.mensaje-aviso{
+    background: color-mix(in srgb, #16a34a 14%, transparent);
+    border: 1px solid color-mix(in srgb, #16a34a 45%, transparent);
+}
+
+.resumen{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    background: color-mix(in srgb, #4f46e5 12%, transparent);
+    border: 1px solid color-mix(in srgb, #4f46e5 40%, transparent);
+    line-height: 1.5;
+}
+
+.datos p{ margin: 0; }
+.total{ font-weight: 700; color: #4f46e5; }
+.cuenta{ font-size: 0.9rem; }
+
+.acciones{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.boton{
+    display: inline-block;
+    padding: 0.65rem 1.25rem;
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.boton:not(:disabled):hover{ transform: scale(1.04); }
+
+.boton:disabled{
+    background: #a5a5b0;
+    cursor: not-allowed;
+}
+
+.boton.secundario{
+    background: transparent;
+    color: inherit;
+    border: 1px solid color-mix(in srgb, CanvasText 35%, transparent);
+}
+
+.boton.secundario:disabled{
+    background: transparent;
+    opacity: 0.5;
+}
+
+.mensaje{
+    padding: 1.5rem;
+    text-align: center;
+    border-radius: 12px;
+    background: color-mix(in srgb, CanvasText 8%, transparent);
+}
+
+.cargando{ display: grid; gap: 1rem; }
+
+.esq{
+    border-radius: 10px;
+    background: color-mix(in srgb, CanvasText 12%, transparent);
+    animation: pulso 1.2s ease-in-out infinite;
+}
+
+.esq-titulo{ height: 2rem; width: 50%; }
+.esq-mapa{ height: 20rem; }
+
+@keyframes pulso{
+    50%{ opacity: 0.5; }
+}

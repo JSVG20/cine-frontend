@@ -1,0 +1,94 @@
+@if (mapa(); as m) {
+  <a class="volver" [routerLink]="['/cartelera', m.peliculaId]">← Volver a la película</a>
+} @else {
+  <a class="volver" routerLink="/cartelera">← Volver a la cartelera</a>
+}
+
+@if (cargando() && !mapa()) {
+  <div class="cargando" aria-busy="true">
+    <div class="esq esq-titulo"></div>
+    <div class="esq esq-mapa"></div>
+  </div>
+} @else if (!mapa()) {
+  <div class="mensaje" role="alert">
+    <p>{{ error() }}</p>
+    <a class="boton" routerLink="/cartelera">Ir a la cartelera</a>
+  </div>
+} @else if (mapa(); as m) {
+  <header class="cabecera">
+    <h1>{{ m.pelicula }}</h1>
+    <p>
+      {{ m.sede }} · {{ m.sala }} · {{ m.inicio | date: 'EEE d MMM, HH:mm' }} · {{ m.formato }} · {{ m.idioma }}
+    </p>
+  </header>
+
+  <div class="pantalla" aria-hidden="true">PANTALLA</div>
+
+  <div class="mapa-scroll">
+    <div class="mapa" role="group" aria-label="Mapa de asientos">
+      @for (f of filas(); track f) {
+        <div class="fila">
+          <span class="letra" aria-hidden="true">{{ letra(f) }}</span>
+          @for (c of columnas(); track c) {
+            <button
+              type="button"
+              class="asiento"
+              [class.elegido]="estado(f, c) === 'elegido'"
+              [class.ocupado]="estado(f, c) === 'ocupado'"
+              [disabled]="estado(f, c) === 'ocupado' || guardando()"
+              [attr.aria-pressed]="estado(f, c) === 'elegido'"
+              [attr.aria-label]="'Asiento ' + nombre(f, c) + ', ' + (estado(f, c) === 'ocupado' ? 'ocupado' : estado(f, c) === 'elegido' ? 'elegido' : 'libre')"
+              (click)="alternar(f, c)"
+            >
+              {{ c + 1 }}
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <ul class="leyenda">
+    <li><span class="muestra"></span> Libre</li>
+    <li><span class="muestra elegido"></span> Elegido</li>
+    <li><span class="muestra ocupado"></span> Ocupado</li>
+  </ul>
+
+  @if (error()) {
+    <div class="mensaje-error" role="alert">{{ error() }}</div>
+  }
+  @if (aviso()) {
+    <div class="mensaje-aviso" role="status">{{ aviso() }}</div>
+  }
+
+  <section class="resumen" aria-live="polite">
+    <div class="datos">
+      @if (seleccion().length === 0) {
+        <p>Elige hasta {{ m.maxPorCompra }} asientos.</p>
+      } @else {
+        <p>
+          <strong>{{ seleccion().length }}</strong>
+          {{ seleccion().length === 1 ? 'asiento' : 'asientos' }}: {{ nombres() }}
+        </p>
+        <p class="total">Total: ${{ total().toFixed(2) }}</p>
+      }
+      @if (retenido()) {
+        <p class="cuenta">Retenidos por <strong>{{ cuentaRegresiva() }}</strong></p>
+      }
+    </div>
+
+    <div class="acciones">
+      @if (retenido() && sinCambios()) {
+        <button type="button" class="boton secundario" [disabled]="guardando()" (click)="liberar()">Liberar asientos</button>
+        <button type="button" class="boton" disabled title="El pago estará disponible pronto">Continuar al pago · próximamente</button>
+      } @else {
+        <button type="button" class="boton" [disabled]="seleccion().length === 0 || guardando()" (click)="reservar()">
+          {{ guardando() ? 'Reservando…' : 'Reservar asientos' }}
+        </button>
+        @if (retenido()) {
+          <button type="button" class="boton secundario" [disabled]="guardando()" (click)="liberar()">Liberar asientos</button>
+        }
+      }
+    </div>
+  </section>
+}
