@@ -7,8 +7,8 @@ import { PeliculaDetalle } from './features/detalle-pelicula/detalle-pelicula';
 import { adminGuard, guestGuard, authGuard } from './core/auth/auth.guard';
 import { VerificarCorreo } from './features/auth/verificar-correo/verificar-correo';
 import { SeleccionAsientos } from './features/asientos/seleccion-asientos';
-//import { Pago } from './features/pago/pago';
-//import { MisEntradas } from './features/mis-entradas/mis-entradas';
+import { Pago } from './features/pago/pago';
+import { MisEntradas } from './features/mis-entradas/mis-entradas';
 export const routes: Routes = [
   { path: 'login', component: Login, canActivate: [guestGuard] },
   { path: 'register', component: Register, canActivate: [guestGuard] },
