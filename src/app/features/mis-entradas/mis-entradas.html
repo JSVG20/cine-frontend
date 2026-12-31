@@ -25,6 +25,9 @@
   <ul class="lista">
     @for (c of compras(); track c.id) {
       <li class="entrada" [class.pasada]="!c.vigente">
+                <div class="afiche">
+          <app-poster [titulo]="c.pelicula" [colorA]="c.colorA" [colorB]="c.colorB" [url]="c.posterUrl" />
+        </div>
                 <div class="principal">
           <h2>{{ c.pelicula }}</h2>
           <p class="detalle">

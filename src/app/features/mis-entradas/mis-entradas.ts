@@ -6,9 +6,10 @@ import { ComprasService } from '../../core/compras/compras.service';
 import { mensajeDeError } from '../../core/http-error';
 import { Compra } from '../../core/models/compras.models';
 import { QrSvg, generarQr } from '../../core/qr';
+import { Poster } from '../../shared/poster/poster';
 @Component({
   selector: 'app-mis-entradas',
-  imports: [RouterLink, DatePipe],
+  imports: [RouterLink, DatePipe, Poster],
   templateUrl: './mis-entradas.html',
   styleUrl: './mis-entradas.css',
 })

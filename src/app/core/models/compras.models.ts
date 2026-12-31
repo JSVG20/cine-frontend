@@ -12,4 +12,7 @@ export interface Compra {
   total: number;
   creadoEn: string;
   vigente: boolean;
+  posterUrl: string | null;
+  colorA: string;
+  colorB: string;
 }

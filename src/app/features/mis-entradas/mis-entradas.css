@@ -31,8 +31,9 @@ h1{ margin: 0 0 1.25rem; font-size: 1.7rem; }
 
 .entrada.pasada{ opacity: 0.6; }
 
-.principal{ flex: 1 1 18rem; }
+.afiche{ flex: none; width: 7rem; }
 
+.principal{ flex: 1 1 16rem; }
 .entrada h2{ margin: 0 0 0.4rem; font-size: 1.7rem; line-height: 1.15; }
 .detalle{ margin: 0 0 1rem; font-size: 1.05rem; opacity: 0.8; text-transform: capitalize; }
 

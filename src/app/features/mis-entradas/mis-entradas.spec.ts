@@ -26,6 +26,9 @@ const compra = (parcial: Partial<Compra> = {}): Compra => ({
   total: 11,
   creadoEn: '2026-12-31T00:00:00Z',
   vigente: true,
+  posterUrl: null,
+  colorA: '#4f46e5',
+  colorB: '#9333ea',
   ...parcial,
 });
 
