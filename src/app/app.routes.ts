@@ -6,7 +6,7 @@ import { Cartelera } from './features/cartelera/cartelera';
 import { PeliculaDetalle } from './features/detalle-pelicula/detalle-pelicula';
 import { adminGuard, guestGuard, authGuard } from './core/auth/auth.guard';
 import { VerificarCorreo } from './features/auth/verificar-correo/verificar-correo';
-//import { SeleccionAsientos } from './features/asientos/seleccion-asientos';
+import { SeleccionAsientos } from './features/asientos/seleccion-asientos';
 export const routes: Routes = [
   { path: 'login', component: Login, canActivate: [guestGuard] },
   { path: 'register', component: Register, canActivate: [guestGuard] },
@@ -16,7 +16,7 @@ export const routes: Routes = [
     component: Shell,
     children: [
       { path: 'cartelera', component: Cartelera },
-      //{ path: 'funcion/:id/asientos', component: SeleccionAsientos, canActivate: [authGuard] },
+      { path: 'funcion/:id/asientos', component: SeleccionAsientos, canActivate: [authGuard] },
       { path: 'cartelera/:id', component: PeliculaDetalle },
       { path: 'verificar', component: VerificarCorreo, canActivate: [guestGuard]},
       {
