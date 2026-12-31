@@ -25,15 +25,25 @@
   <ul class="lista">
     @for (c of compras(); track c.id) {
       <li class="entrada" [class.pasada]="!c.vigente">
-        <div class="principal">
+                <div class="principal">
           <h2>{{ c.pelicula }}</h2>
           <p class="detalle">
             {{ c.sede }} · {{ c.sala }} · {{ c.inicio | date: 'EEE d MMM, HH:mm' }} · {{ c.formato }} · {{ c.idioma }}
           </p>
-          <p>
-            {{ c.cantidad === 1 ? 'Asiento' : 'Asientos' }}: <strong>{{ c.asientos }}</strong>
-            · Total: <strong>${{ c.total.toFixed(2) }}</strong>
-          </p>
+          <dl class="datos">
+            <div>
+              <dt>{{ c.cantidad === 1 ? 'Asiento' : 'Asientos' }}</dt>
+              <dd>{{ c.asientos }}</dd>
+            </div>
+            <div>
+              <dt>Entradas</dt>
+              <dd>{{ c.cantidad }}</dd>
+            </div>
+            <div>
+              <dt>Total</dt>
+              <dd>${{ c.total.toFixed(2) }}</dd>
+            </div>
+          </dl>
         </div>
 
         <div class="codigo">
