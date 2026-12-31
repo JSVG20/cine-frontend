@@ -152,4 +152,15 @@ describe('SeleccionAsientos', () => {
     expect(c.seleccion().length).toBe(0);
     expect(c.aviso()).toContain('Liberaste');
   });
+
+    it('marca elegidos y ocupados, y deja pasillos segun las columnas', () => {
+    const { c, http } = configurar();
+    http.expectOne(url).flush(mapa({ columnas: 14 }));
+
+    c.alternar(1, 1);
+    expect(c.esElegido(1, 1)).toBe(true);
+    expect(c.esElegido(0, 0)).toBe(false);
+    expect(c.esOcupado(0, 0)).toBe(true);
+    expect([...Array(14).keys()].filter((i) => c.HPasillo(i))).toEqual([2, 10]);
+  });
 });

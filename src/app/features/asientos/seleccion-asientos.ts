@@ -60,6 +60,13 @@ export class SeleccionAsientos {
 .join(', '),
 );
 
+private readonly pasillos = computed(() => {
+  const total = this.mapa()?.columnas ?? 0;
+  if(total < 0) return new Set<number>();
+  const lateral = Math.round(total / 5);
+  return new Set([lateral - 1, total - lateral -1]);
+  });
+
 readonly cuentaRegresiva = computed(() => {
   const s = this.segundosRestantes();
   return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
@@ -88,10 +95,22 @@ nombre(fila: number, columna: number): string {
 
 }
 
-estado(fila: number, columna: number): string {
+esOcupado(fila: number, columna: number): boolean {
+  return this.ocupados().has(clave(fila, columna));
+}
+
+esElegido(fila: number, columna:number): boolean {
+  return !this.esOcupado(fila, columna) && this.elegidos().has(clave(fila, columna));
+}
+
+HPasillo(columna: number): boolean {
+  return this.pasillos().has(columna);
+}
+
+estado(fila: number, columna: number): EstadoAsiento {
   const k = clave(fila, columna);
-  if(this.ocupados().has(k)) return 'Ocupado';
-  return this.elegidos().has(k) ? 'Elegido' : 'Libre'; 
+  if (this.ocupados().has(k)) return 'Ocupado';
+  return this.elegidos().has(k) ? 'Elegido' : 'Libre';
 }
 
 cargar(): void {

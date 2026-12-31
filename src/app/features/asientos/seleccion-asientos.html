@@ -22,7 +22,7 @@
     </p>
   </header>
 
-  <div class="pantalla" aria-hidden="true">PANTALLA</div>
+  <div class="pantalla" aria-hidden="true"><span>PANTALLA</span></div>
 
   <div class="mapa-scroll">
     <div class="mapa" role="group" aria-label="Mapa de asientos">
@@ -33,11 +33,12 @@
             <button
               type="button"
               class="asiento"
-              [class.elegido]="estado(f, c) === 'elegido'"
-              [class.ocupado]="estado(f, c) === 'ocupado'"
-              [disabled]="estado(f, c) === 'ocupado' || guardando()"
-              [attr.aria-pressed]="estado(f, c) === 'elegido'"
-              [attr.aria-label]="'Asiento ' + nombre(f, c) + ', ' + (estado(f, c) === 'ocupado' ? 'ocupado' : estado(f, c) === 'elegido' ? 'elegido' : 'libre')"
+              [class.pasillo] = "HPasillo(c)"
+              [class.elegido] = "esElegido(f, c)"
+              [class.ocupado] = "esOcupado(f, c)"
+              [disabled]="esOcupado(f, c ) || guardando()"
+              [attr.aria-pressed]="esElegido(f, c)"
+              [attr.aria-label]="'Asiento ' + nombre(f, c) + ', ' + (esOcupado(f, c)  ? 'Ocupado' : esElegido(f, c) ? 'Elegido' : 'libre')"
               (click)="alternar(f, c)"
             >
               {{ c + 1 }}
