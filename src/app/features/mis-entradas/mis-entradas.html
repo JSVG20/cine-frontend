@@ -1,0 +1,52 @@
+<h1>Mis entradas</h1>
+
+@if (nueva) {
+  <div class="mensaje-ok" role="status">
+    ¡Compra realizada! Tu código es <strong>{{ nueva }}</strong>. Preséntalo en la entrada del cine.
+  </div>
+}
+
+@if (cargando()) {
+  <div class="cargando" aria-busy="true">
+    <div class="esq"></div>
+    <div class="esq"></div>
+  </div>
+} @else if (error()) {
+  <div class="mensaje" role="alert">
+    <p>{{ error() }}</p>
+    <button type="button" class="boton" (click)="cargar()">Reintentar</button>
+  </div>
+} @else if (compras().length === 0) {
+  <div class="mensaje">
+    <p>Todavía no tienes entradas.</p>
+    <a class="boton" routerLink="/cartelera">Ver la cartelera</a>
+  </div>
+} @else {
+  <ul class="lista">
+    @for (c of compras(); track c.id) {
+      <li class="entrada" [class.pasada]="!c.vigente">
+        <div class="principal">
+          <h2>{{ c.pelicula }}</h2>
+          <p class="detalle">
+            {{ c.sede }} · {{ c.sala }} · {{ c.inicio | date: 'EEE d MMM, HH:mm' }} · {{ c.formato }} · {{ c.idioma }}
+          </p>
+          <p>
+            {{ c.cantidad === 1 ? 'Asiento' : 'Asientos' }}: <strong>{{ c.asientos }}</strong>
+            · Total: <strong>${{ c.total.toFixed(2) }}</strong>
+          </p>
+        </div>
+
+        <div class="codigo">
+          <span class="estado">{{ c.vigente ? 'Vigente' : 'Pasada' }}</span>
+          @if (qr(c.codigo); as q) {
+            <svg class="qr" role="img" [attr.aria-label]="'Código QR de la entrada ' + c.codigo" [attr.viewBox]="'0 0 ' + q.lado + ' ' + q.lado" shape-rendering="crispEdges">
+              <rect [attr.width]="q.lado" [attr.height]="q.lado" fill="#fff" />
+              <path [attr.d]="q.ruta" fill="#000" />
+            </svg>
+          }
+          <span class="texto">{{ c.codigo }}</span>
+        </div>
+      </li>
+    }
+  </ul>
+}

@@ -1,0 +1,96 @@
+h1{ margin: 0 0 1.25rem; font-size: 1.7rem; }
+
+.mensaje-ok{
+    margin: 0 0 1.25rem;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    font-weight: 600;
+    background: color-mix(in srgb, #16a34a 14%, transparent);
+    border: 1px solid color-mix(in srgb, #16a34a 45%, transparent);
+}
+
+.lista{
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.entrada{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    background: color-mix(in srgb, #4f46e5 12%, transparent);
+    border: 1px solid color-mix(in srgb, #4f46e5 40%, transparent);
+}
+
+.entrada.pasada{ opacity: 0.6; }
+
+.entrada h2{ margin: 0 0 0.25rem; font-size: 1.2rem; }
+.entrada p{ margin: 0.2rem 0; }
+.detalle{ opacity: 0.8; text-transform: capitalize; }
+
+.codigo{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.estado{
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: color-mix(in srgb, CanvasText 15%, transparent);
+}
+
+.qr{
+    width: 8.5rem;
+    height: 8.5rem;
+    border-radius: 8px;
+}
+
+.texto{
+    font-family: monospace;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.boton{
+    display: inline-block;
+    padding: 0.65rem 1.25rem;
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.mensaje{
+    padding: 1.5rem;
+    text-align: center;
+    border-radius: 12px;
+    background: color-mix(in srgb, CanvasText 8%, transparent);
+}
+
+.cargando{ display: grid; gap: 1rem; }
+
+.esq{
+    height: 6rem;
+    border-radius: 10px;
+    background: color-mix(in srgb, CanvasText 12%, transparent);
+    animation: pulso 1.2s ease-in-out infinite;
+}
+
+@keyframes pulso{
+    50%{ opacity: 0.5; }
+}

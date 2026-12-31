@@ -1,0 +1,55 @@
+<a class="volver" [routerLink]="['/funcion', id, 'asientos']">← Volver a los asientos</a>
+
+@if (cargando()) {
+  <div class="cargando" aria-busy="true">
+    <div class="esq esq-titulo"></div>
+    <div class="esq esq-tarjeta"></div>
+  </div>
+} @else if (!mapa()) {
+  <div class="mensaje" role="alert">
+    <p>{{ error() }}</p>
+    <a class="boton" routerLink="/cartelera">Ir a la cartelera</a>
+  </div>
+} @else if (mapa(); as m) {
+  @if (cantidad() === 0) {
+    <div class="mensaje" role="alert">
+      <p>No tienes asientos reservados para esta función. Puede que tu reserva haya vencido.</p>
+      <a class="boton" [routerLink]="['/funcion', id, 'asientos']">Elegir asientos</a>
+    </div>
+  } @else {
+    <h1>Confirma tu compra</h1>
+
+    <section class="tarjeta">
+      <h2>{{ m.pelicula }}</h2>
+      <p class="detalle">
+        {{ m.sede }} · {{ m.sala }} · {{ m.inicio | date: 'EEE d MMM, HH:mm' }} · {{ m.formato }} · {{ m.idioma }}
+      </p>
+
+      <dl class="datos">
+        <dt>Asientos</dt>
+        <dd>{{ asientos() }}</dd>
+        <dt>Entradas</dt>
+        <dd>{{ cantidad() }} × ${{ m.precio.toFixed(2) }}</dd>
+        <dt class="total">Total</dt>
+        <dd class="total">${{ total().toFixed(2) }}</dd>
+      </dl>
+
+      @if (vence(); as v) {
+        <p class="vence">Tu reserva vence a las {{ v | date: 'HH:mm' }}.</p>
+      }
+    </section>
+
+    <p class="simulado">Pago simulado: no se cobra dinero real.</p>
+
+    @if (error()) {
+      <div class="mensaje-error" role="alert">{{ error() }}</div>
+    }
+
+    <div class="acciones">
+      <a class="boton secundario" [routerLink]="['/funcion', id, 'asientos']">Cambiar asientos</a>
+      <button type="button" class="boton" [disabled]="pagando()" (click)="pagar()">
+        {{ pagando() ? 'Procesando…' : 'Pagar $' + total().toFixed(2) }}
+      </button>
+    </div>
+  }
+}

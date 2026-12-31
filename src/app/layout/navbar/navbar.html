@@ -19,7 +19,9 @@
     <a routerLink="/cartelera" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: false }" (click)="cerrarMenu()">
       Cartelera
     </a>
-
+    @if (auth.logueado()) {
+      <a routerLink="/mis-entradas" routerLinkActive="activo" (click)="cerrarMenu()">Mis entradas</a>
+    }
     @if (auth.esAdmin()) {
       <a routerLink="/admin" routerLinkActive="activo" (click)="cerrarMenu()">Administración</a>
     }

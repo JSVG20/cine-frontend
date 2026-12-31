@@ -78,10 +78,10 @@
       }
     </div>
 
-    <div class="acciones">
+        <div class="acciones">
       @if (retenido() && sinCambios()) {
         <button type="button" class="boton secundario" [disabled]="guardando()" (click)="liberar()">Liberar asientos</button>
-        <button type="button" class="boton" disabled title="El pago estará disponible pronto">Continuar al pago · próximamente</button>
+        <a class="boton" [routerLink]="['/funcion', m.funcionId, 'pago']">Continuar al pago</a>
       } @else {
         <button type="button" class="boton" [disabled]="seleccion().length === 0 || guardando()" (click)="reservar()">
           {{ guardando() ? 'Reservando…' : 'Reservar asientos' }}

@@ -1,0 +1,1 @@
+export const comoUtc = (fecha: string) => (/(Z|[+-]\d{2}:\d{2})$/.test(fecha) ? fecha : `${fecha}Z`);
