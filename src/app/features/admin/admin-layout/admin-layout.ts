@@ -13,6 +13,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
     <nav class="tabs" aria-label="Secciones de administración">
       <a routerLink="peliculas" routerLinkActive="activa">Películas</a>
       <a routerLink="usuarios" routerLinkActive="activa">Usuarios</a>
+      <a routerLink="reportes" routerLinkActive="activa">Reportes</a>
     </nav>
 
     <router-outlet />

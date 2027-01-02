@@ -31,3 +31,32 @@ export interface UsuarioAdmin {
   role: string;
   createdAt: string;
 }
+export interface ResumenVentas {
+  compras: number;
+  entradas: number;
+  total: number;
+  promedio: number;
+}
+
+export interface VentaItem {
+  nombre: string;
+  compras: number;
+  entradas: number;
+  total: number;
+}
+
+export interface VentaDia {
+  dia: string;
+  compras: number;
+  entradas: number;
+  total: number;
+}
+
+export interface ReporteVentas {
+  desde: string;
+  hasta: string;
+  resumen: ResumenVentas;
+  porPelicula: VentaItem[];
+  porSede: VentaItem[];
+  porDia: VentaDia[];
+}

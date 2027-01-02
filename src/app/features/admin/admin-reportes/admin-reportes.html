@@ -1,0 +1,103 @@
+<h2>Reportes de ventas</h2>
+<p class="sub">Entradas vendidas e ingresos por película, sede y día. Las fechas usan la hora de Ecuador.</p>
+
+<form class="filtros" (submit)="consultar($event)">
+  <label>
+    Desde
+    <input type="date" [value]="desde()" [max]="hasta()" (input)="cambiarDesde($event)" />
+  </label>
+  <label>
+    Hasta
+    <input type="date" [value]="hasta()" [min]="desde()" (input)="cambiarHasta($event)" />
+  </label>
+  <button type="submit" class="btn btn-primario" [disabled]="cargando()">Consultar</button>
+
+  <span class="atajos">
+    @for (d of presets; track d) {
+      <button type="button" class="btn btn-chico" [disabled]="cargando()" (click)="ultimosDias(d)">
+        {{ d }} días
+      </button>
+    }
+  </span>
+</form>
+
+@if (error()) {
+  <p class="mensaje error" role="alert">{{ error() }}</p>
+}
+
+@if (cargando() && !reporte()) {
+  <p class="vacio">Cargando…</p>
+} @else if (reporte(); as r) {
+  <section class="resumen" [class.opaco]="cargando()">
+    <div class="dato">
+      <span>Ingresos</span>
+      <strong>{{ dinero(r.resumen.total) }}</strong>
+    </div>
+    <div class="dato">
+      <span>Compras</span>
+      <strong>{{ r.resumen.compras }}</strong>
+    </div>
+    <div class="dato">
+      <span>Entradas vendidas</span>
+      <strong>{{ r.resumen.entradas }}</strong>
+    </div>
+    <div class="dato">
+      <span>Promedio por compra</span>
+      <strong>{{ dinero(r.resumen.promedio) }}</strong>
+    </div>
+  </section>
+
+  @if (sinVentas()) {
+    <p class="vacio">No hay ventas en este rango de fechas.</p>
+  } @else {
+    <section class="bloque">
+      <h3>Ventas por día</h3>
+      <div class="dias" role="img" [attr.aria-label]="'Ingresos por día del ' + r.desde + ' al ' + r.hasta">
+        @for (d of dias(); track d.dia) {
+          <div
+            class="dia"
+            [title]="(d.dia | date: 'EEE d MMM') + ': ' + dinero(d.total) + ' · ' + d.entradas + ' entradas'"
+          >
+            <span class="columna" [style.height.%]="d.porcentaje"></span>
+          </div>
+        }
+      </div>
+      <div class="eje">
+        <span>{{ r.desde | date: 'd MMM' }}</span>
+        <span>{{ r.hasta | date: 'd MMM' }}</span>
+      </div>
+    </section>
+
+    <div class="dos-columnas">
+      <section class="bloque">
+        <h3>Por película</h3>
+        <ul class="barras">
+          @for (p of peliculas(); track p.nombre) {
+            <li>
+              <div class="fila">
+                <span class="nombre">{{ p.nombre }}</span>
+                <span class="valor">{{ dinero(p.total) }} · {{ p.entradas }} entradas</span>
+              </div>
+              <div class="pista"><span class="relleno" [style.width.%]="p.porcentaje"></span></div>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <section class="bloque">
+        <h3>Por sede</h3>
+        <ul class="barras">
+          @for (s of sedes(); track s.nombre) {
+            <li>
+              <div class="fila">
+                <span class="nombre">{{ s.nombre }}</span>
+                <span class="valor">{{ dinero(s.total) }} · {{ s.entradas }} entradas</span>
+              </div>
+              <div class="pista"><span class="relleno" [style.width.%]="s.porcentaje"></span></div>
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+  }
+}
