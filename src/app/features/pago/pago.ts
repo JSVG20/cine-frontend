@@ -25,6 +25,7 @@ export class Pago {
   readonly mapa = signal<MapaAsientos | null>(null);
   readonly cargando = signal(true);
   readonly pagando = signal(false);
+  readonly cancelando = signal(false);
   readonly error = signal('');
 
   readonly cantidad = computed(() => this.mapa()?.mios.length ?? 0);
@@ -65,7 +66,7 @@ export class Pago {
   }
 
   pagar(): void {
-    if (this.pagando() || this.cantidad() === 0) return;
+    if (this.pagando() || this.cancelando() || this.cantidad() === 0) return;
 
     this.pagando.set(true);
     this.error.set('');
@@ -77,5 +78,20 @@ export class Pago {
         next: (compra) => this.router.navigate(['/mis-entradas'], { queryParams: { nueva: compra.codigo } }),
         error: (err) => this.error.set(mensajeDeError(err, 'No se pudo completar el pago.')),
       });
+  }
+
+  cancelar(): void{
+    if(this.pagando() || this.cancelando()) return;
+
+    this.cancelando.set(true);
+    this.error.set('');
+
+    this.asientosService
+    .liberar(this.id)
+    .pipe(finalize(() => this.cancelando.set(false)))
+    .subscribe({
+      next: () => this.router.navigate(['/cartelera']),
+      error: (err) => this.error.set(mensajeDeError(this.error, 'No se pudo cancelar la reserva.')),
+    });
   }
 }

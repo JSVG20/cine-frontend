@@ -29,8 +29,8 @@ h1{ margin: 0 0 1rem; font-size: 1.7rem; }
 .datos dd{ margin: 0; font-weight: 600; }
 .total{ font-size: 1.15rem; color: #4f46e5; font-weight: 700; }
 .vence{ margin: 1rem 0 0; font-size: 0.9rem; opacity: 0.8; }
-.simulado{ margin: 1rem 0; font-size: 0.9rem; opacity: 0.8; }
-
+.simulado{ margin: 1rem 0 0.3rem; font-size: 0.9rem; opacity: 0.8; }
+.aviso{ margin: 0 0 1rem; font-size: 0.9rem; font-weight: 600; color: #b45309; }
 .mensaje-error{
     margin: 0 0 1rem;
     padding: 0.75rem 1rem;
@@ -62,6 +62,14 @@ h1{ margin: 0 0 1rem; font-size: 1.7rem; }
     color: inherit;
     border: 1px solid color-mix(in srgb, CanvasText 35%, transparent);
 }
+
+.boton.peligro{
+    background: transparent;
+    color: #dc2626;
+    border: 1px solid #dc2626;
+}
+
+.boton.peligro:disabled{ color: #a5a5b0; border-color: #a5a5b0; }
 
 .mensaje{
     padding: 1.5rem;

@@ -40,15 +40,18 @@
     </section>
 
     <p class="simulado">Pago simulado: no se cobra dinero real.</p>
-
+    <p class="aviso">Una vez pagada, la compra no se puede cancelar ni cambiar.</p>
     @if (error()) {
       <div class="mensaje-error" role="alert">{{ error() }}</div>
     }
 
     <div class="acciones">
-      <a class="boton secundario" [routerLink]="['/funcion', id, 'asientos']">Cambiar asientos</a>
-      <button type="button" class="boton" [disabled]="pagando()" (click)="pagar()">
-        {{ pagando() ? 'Procesando…' : 'Pagar $' + total().toFixed(2) }}
+      <button type="button" class="boton peligro" [disabled]="pagando() || cancelando()" (click)="cancelar()">
+        {{ cancelando() ? 'Cancelando...' : 'Cancelar'}}
+      </button>
+      <a class="boton secundario" [routerLink]="['/funcion', id, 'asientos']">Cambiar asientos</a>     
+      <button type="button" class="boton" [disabled]="pagando() || cancelando()" (click)="pagar()">
+        {{ pagando() ? 'Procesando...' : 'Pagar $' + total().toFixed(2) }}
       </button>
     </div>
   }

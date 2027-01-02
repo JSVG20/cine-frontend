@@ -114,6 +114,43 @@ describe('Pago', () => {
     expect(c.pagando()).toBe(false);
   });
 
+    it('muestra el aviso de que no se puede cancelar tras pagar', () => {
+    const { fixture, http } = configurar();
+    http.expectOne(urlMapa).flush(mapa());
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('no se puede cancelar ni cambiar');
+  });
+
+  it('cancelar libera los asientos y va a la cartelera', () => {
+    const { c, http } = configurar();
+    const navegar = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    http.expectOne(urlMapa).flush(mapa());
+
+    c.cancelar();
+    c.cancelar();
+
+    const req = http.expectOne(urlMapa);
+    expect(req.request.method).toBe('DELETE');
+    req.flush(mapa({ mios: [], expiraEn: null }));
+
+    expect(navegar).toHaveBeenCalledWith(['/cartelera']);
+    expect(c.cancelando()).toBe(false);
+  });
+
+  it('si cancelar falla, muestra el error y no navega', () => {
+    const { c, http } = configurar();
+    const navegar = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    http.expectOne(urlMapa).flush(mapa());
+
+    c.cancelar();
+    http.expectOne(urlMapa).flush({ message: 'Error' }, { status: 500, statusText: 'Server Error' });
+
+    expect(c.error()).not.toBe('');
+    expect(navegar).not.toHaveBeenCalled();
+    expect(c.cancelando()).toBe(false);
+  });
+  
   it('si la reserva vencio, muestra el mensaje del servidor', () => {
     const { c, http } = configurar();
     http.expectOne(urlMapa).flush(mapa());
